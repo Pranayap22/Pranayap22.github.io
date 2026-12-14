@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pranaya Pokharkar – AI/ML Engineer</title>
+<meta name="claude:search" content="Personal portfolio of an AI and machine learning graduate. A fixed side rail holds the name, navigation and email, while the main column shows an intro, project cards, skills, internship experience, education with certifications, and contact. Clean light and dark layout. Similar to a data science or developer résumé site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F7F1E8; --surface:#FFFBF5; --ink:#2A1E1A; --muted:#6B5B52; --line:#E0D3C3; --accent:#B93C0A; --rail:#3A1F3D; --rail-ink:#F4EEF2; --rail-muted:#CDB8D1; --hl:#F4B26B;
+  --display:"Fraunces",Georgia,"Times New Roman",serif; --body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1620; --surface:#261D2B; --ink:#F4EEF2; --muted:#C0B2C6; --line:#43344A; --accent:#F0925A; --rail:#120C15;}}
+:root[data-theme="dark"]{--bg:#1C1620; --surface:#261D2B; --ink:#F4EEF2; --muted:#C0B2C6; --line:#43344A; --accent:#F0925A; --rail:#120C15;}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.layout{display:grid;grid-template-columns:20rem 1fr;min-height:100vh}
+aside{background:var(--rail);color:var(--rail-ink);padding:2.5rem 2rem;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between}
+aside h1{font-family:var(--display);font-weight:800;font-size:2.4rem;line-height:1;letter-spacing:-.03em;margin:0 0 .75rem}
+aside .role{color:var(--rail-muted);margin:0 0 2.5rem}
+aside nav{display:flex;flex-direction:column;gap:.35rem}
+aside nav a{text-decoration:none;color:var(--rail-muted);font-weight:500;padding:.3rem 0 .3rem .9rem;border-left:3px solid transparent}
+aside nav a:hover,aside nav a:focus-visible{color:var(--rail-ink);border-left-color:var(--hl)}
+aside .meta{font-size:.95rem;color:var(--rail-muted);overflow-wrap:anywhere}
+aside .meta a{color:var(--rail-ink);display:block;margin-top:.35rem}
+.links{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.25rem}
+.links a{font-weight:600;color:var(--accent)}
+main{padding:3rem clamp(1.5rem,5vw,4.5rem) 3rem;max-width:62rem}
+.hero{padding:1rem 0 3.5rem}
+.hero h2{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;letter-spacing:-.02em;margin:0 0 1.5rem;max-width:15ch}
+.hero h2 span{background:linear-gradient(transparent 62%,var(--hl) 62% 92%,transparent 92%);color:var(--ink)}
+.hero p{font-size:1.2rem;max-width:38rem;color:var(--muted);margin:0 0 1.75rem}
+.status{display:inline-flex;gap:.6rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.45rem 1rem;font-weight:500;font-size:.95rem}
+.status i{width:.6rem;height:.6rem;border-radius:50%;background:var(--accent);animation:pulse 2.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+section{padding:2.75rem 0;border-top:1px solid var(--line)}
+section>h2{font-family:var(--display);font-weight:800;font-size:1.9rem;letter-spacing:-.02em;margin:0 0 1.5rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.4rem;display:flex;flex-direction:column}
+.card h3{font-family:var(--display);font-weight:800;font-size:1.3rem;letter-spacing:-.01em;margin:0 0 .25rem}
+.card .kind{color:var(--accent);font-weight:600;font-size:.95rem;margin:0 0 .75rem}
+.card p{margin:0 0 1rem;color:var(--muted);font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:auto 0 0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:6px;padding:.1rem .55rem;font-size:.88rem}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.75rem 2.5rem;margin:0}
+.skills dt{font-weight:600;margin-bottom:.25rem}
+.skills dd{margin:0;color:var(--muted)}
+.timeline{position:relative;margin:0;padding:0 0 0 1.75rem;list-style:none;border-left:2px solid var(--line)}
+.timeline>li{position:relative;padding-bottom:1.75rem}
+.timeline>li::before{content:"";position:absolute;left:-2.2rem;top:.45rem;width:.8rem;height:.8rem;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.timeline time{color:var(--muted);font-size:.95rem}
+.timeline h3{margin:.1rem 0 .25rem;font-size:1.2rem}
+.timeline .org{margin:0 0 .5rem;color:var(--muted)}
+.timeline ul{margin:0;padding-left:1.1rem;color:var(--muted);max-width:42rem}
+.timeline li li{margin-bottom:.4rem}
+.certs{margin:0;padding:0;list-style:none;display:grid;gap:.75rem}
+.certs li{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.75rem}
+.certs span{color:var(--muted)}
+h3.sub{font-family:var(--display);font-size:1.2rem;margin:2rem 0 1rem}
+.contact a.big{font-family:var(--display);font-weight:800;font-size:clamp(1.2rem,4.5vw,2.6rem);letter-spacing:-.03em;text-decoration-thickness:4px;text-underline-offset:8px;text-decoration-color:var(--hl);overflow-wrap:anywhere}
+.contact p{color:var(--muted);margin:1.25rem 0 0}
+footer{padding:1rem 0 0;color:var(--muted);font-size:.95rem}
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr}
+  aside{position:static;height:auto;padding:1.5rem}
+  aside .role{margin-bottom:1.25rem}
+  aside nav{flex-direction:row;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:1.25rem}
+  aside nav a{padding:.2rem 0;border-left:0;border-bottom:3px solid transparent}
+  aside nav a:hover{border-bottom-color:var(--hl)}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div>
+      <h1>Pranaya Pokharkar</h1>
+      <p class="role">AI/ML engineer, Navi Mumbai</p>
+      <nav aria-label="Sections">
+        <a href="#work">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="meta"><a href="mailto:pokharkar.pranaya.0108@gmail.com">pokharkar.pranaya.0108@gmail.com</a><a href="tel:+917738793505">7738793505</a><a href="https://github.com/Pranayap22" target="_blank" rel="noopener">github.com/Pranayap22</a><a href="https://www.linkedin.com/in/pranaya-pokharkar-200a77249" target="_blank" rel="noopener">LinkedIn</a></div>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h2>I build <span>practical AI</span> that reads, predicts and explains.</h2>
+      <p>AI and machine learning graduate (B.Tech, CGPA 9.00). I work with Python, NLP and data to turn raw information into forecasts, summaries and useful applications.</p>
+      <div class="status"><i></i>Open to AI/ML jobs, internships and freelance projects</div>
+    </div>
+
+    <section id="work">
+      <h2>Projects</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Legal Case File Summarizer</h3><p class="kind">NLP application</p>
+          <p>Extracts, structures, summarizes and prioritizes information from PDF, Word and URL sources. Tested iteratively for accuracy, with design, assumptions and limitations documented.</p>
+          <ul class="chips"><li>Python</li><li>NLP</li><li>Streamlit</li></ul>
+        </article>
+        <article class="card">
+          <h3>Mental Health Chatbot</h3><p class="kind">Full-stack AI website</p>
+          <p>A Flask-backed chatbot website with a JavaScript admin dashboard for monitoring performance and reviewing audit logs. Built with privacy in mind, using encrypted SQL storage.</p>
+          <ul class="chips"><li>Python</li><li>Flask</li><li>JavaScript</li><li>SQL</li></ul>
+        </article>
+        <article class="card">
+          <h3>Web Traffic Analysis</h3><p class="kind">Data analysis</p>
+          <p>Cleaned and preprocessed 10,000+ raw server access logs, merged them with hostname records, and charted traffic trends and key metrics.</p>
+          <ul class="chips"><li>Python</li><li>Regex</li><li>Pandas</li><li>Matplotlib</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <dl class="skills">
+        <div><dt>AI and ML</dt><dd>Supervised learning, forecasting, model training and evaluation, cross-validation, benchmarking, NLP, generative AI, LLMs</dd></div>
+        <div><dt>Programming</dt><dd>Python, NumPy, Pandas, Scikit-learn, Matplotlib, SQL (MySQL), Regex, Flask, Streamlit, JavaScript</dd></div>
+        <div><dt>Data analysis</dt><dd>Cleaning and preprocessing, exploratory and statistical analysis, validation, visualization, churn and fraud analysis</dd></div>
+        <div><dt>Tools and reporting</dt><dd>Power BI, MS Excel, pivot tables, Google Sheets, dashboards and reports</dd></div>
+        <div><dt>Working style</dt><dd>Research and experimentation, documentation, teamwork, clear communication, problem solving, self-learning</dd></div>
+      </dl>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <ol class="timeline">
+        <li>
+          <time>May – August 2025</time>
+          <h3>Data Science Intern</h3>
+          <p class="org">Zidio Development</p>
+          <ul>
+            <li>Built and tested forecasting models on customer churn and fraud data, from problem framing to evaluation and reporting.</li>
+            <li>Reached an R-squared of 0.9992 and a 15% improvement over baseline using cross-validation and benchmarking.</li>
+            <li>Automated data cleaning across 50,000+ records with Python and SQL, cutting manual turnaround time.</li>
+            <li>Ran statistical and exploratory analysis and presented insights to stakeholders.</li>
+            <li>Built Power BI dashboards that turned raw data into KPIs, and set up QA checks to confirm data accuracy before release.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <ol class="timeline">
+        <li>
+          <time>August 2022 – August 2026</time>
+          <h3>B.Tech, Computer Science (AI and ML)</h3>
+          <p class="org">Bharati Vidyapeeth (Deemed to be) University College of Engineering. CGPA 9.00.</p>
+        </li>
+      </ol>
+      <h3 class="sub">Certifications</h3>
+      <ul class="certs">
+        <li>Data Science Course, DevTown <span>March 2025</span></li>
+        <li>SAS Programming, Udemy <span>September 2026</span></li>
+        <li>Google Cloud Computing Foundations and Generative AI, Google Cloud Study Jam <span>January 2024</span></li>
+      </ul>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Let’s work together</h2>
+      <a class="big" href="mailto:pokharkar.pranaya.0108@gmail.com">pokharkar.pranaya.0108@gmail.com</a>
+      <p>Available for full-time jobs, internships and freelance projects.</p>
+      <div class="links"><a href="tel:+917738793505">Call 7738793505</a><a href="https://github.com/Pranayap22" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/pranaya-pokharkar-200a77249" target="_blank" rel="noopener">LinkedIn</a></div>
+    </section>
+
+    <footer>© 2026 Pranaya Ashok Pokharkar</footer>
+  </main>
+</div>
+</body>
+</html>
